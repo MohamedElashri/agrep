@@ -67,12 +67,21 @@ go install github.com/MohamedElashri/agrep/cmd/agrep@latest
 
 ### Build from Source
 
+Install Meson 1.3+, Ninja, and the Go version in `go.mod`.
+
 ```sh
 git clone https://github.com/MohamedElashri/agrep.git
-cd agrep && go build -ldflags="-s -w" ./cmd/agrep
+cd agrep
+meson setup build-meson
+meson compile -C build-meson
+meson test -C build-meson --print-errorlogs
 ```
 
-Add `-tags formats` to include HTML and EPUB extraction. See [INPUT.md](docs/INPUT.md#optional-html-and-epub-extraction).
+The stripped CLI is `build-meson/agrep`. Configure with `-Dformats=true` to include
+HTML and EPUB extraction or `-Dbuildtype=debug` to retain debug symbols.
+[Optional document formats](docs/INPUT.md#optional-html-and-epub-extraction)
+
+Build the optional WebAssembly playground and website with `meson compile -C build-meson playground`. The site is written to `build-meson/playground-site/`.
 
 ### Updating
 
