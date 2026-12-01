@@ -4,6 +4,8 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 output_dir="${1:-${repo_root}/web/dist}"
 mkdir -p "$output_dir" "$output_dir/playground"
+output_dir="$(cd "$output_dir" && pwd)"
+cd "$repo_root"
 
 # 1. Build the WebAssembly binary from cmd/playground
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" "$output_dir/"

@@ -1,0 +1,1 @@
+option('formats', type: 'boolean', value: false, description: 'Enable HTML and EPUB extraction')

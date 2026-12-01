@@ -3,7 +3,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const dist = path.resolve(__dirname, "../web/dist");
+const dist = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, "../web/dist");
 require(path.join(dist, "wasm_exec.js"));
 
 async function main() {
